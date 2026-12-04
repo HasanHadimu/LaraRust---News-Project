@@ -1,34 +1,279 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# UMP News Management System
 
-## About Laravel
+Aplikasi manajemen berita berbasis web untuk mengelola publikasi informasi Universitas Merah Putih.
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+Dibangun menggunakan Laravel Rust, React, TypeScript, Inertia.js, dan Tailwind CSS dengan desain responsif untuk desktop, tablet, dan perangkat mobile.
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Dashboard
+- Ringkasan statistik.
+- Informasi aktivitas dan data pengguna.
+- Tampilan dashboard responsif.
 
-## Learning Laravel
+### Manajemen Berita (CRUD)
+- Menampilkan daftar berita.
+- Menambahkan berita baru.
+- Mengedit informasi berita.
+- Melihat detail berita.
+- Menghapus berita dengan modal konfirmasi.
+- Pencarian berita berdasarkan judul, penulis, dan kategori.
+- Filter berita berdasarkan kategori.
+- Preview gambar berita.
+- Informasi penulis dan tanggal publikasi.
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+### Antarmuka
+- Responsive sidebar dengan hamburger menu.
+- Responsive header dan breadcrumb.
+- Tampilan tabel desktop.
+- Tampilan card untuk perangkat mobile.
+- Form input responsif.
+- Modal konfirmasi hapus.
+- Loading indicator dan notifikasi.
 
-## Code of Conduct
+## Teknologi
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Teknologi | Kegunaan |
+|---|---|
+| Laravel Rust | Backend aplikasi |
+| Rust | Bahasa pemrograman backend |
+| React | Frontend |
+| TypeScript | Type safety |
+| Inertia.js | Integrasi backend dan frontend |
+| Tailwind CSS | Styling dan responsive layout |
+| Lucide React | Icon |
+| MySQL | Database |
 
-## Security Vulnerabilities
+## Persyaratan Sistem
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Pastikan perangkat sudah memiliki:
 
-## License
+- Rust dan Cargo.
+- Node.js dan npm.
+- MySQL atau MariaDB.
+- Git.
+- Browser modern.
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Instalasi
+
+### 1. Clone Repository
+
+```bash
+git clone <repository-url>
+cd <nama-project>
+```
+
+### 2. Install Dependency Rust
+
+```bash
+cargo build
+```
+
+### 3. Install Dependency Frontend
+
+```bash
+npm install
+```
+
+### 4. Konfigurasi Database
+
+Buat database MySQL, misalnya:
+
+```sql
+CREATE DATABASE ump_news;
+```
+
+Sesuaikan konfigurasi koneksi database dengan mekanisme konfigurasi yang digunakan project.
+
+Contoh konfigurasi:
+
+```env
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ump_news
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+> Nama variabel environment harus disesuaikan dengan konfigurasi database yang digunakan oleh aplikasi.
+
+### 5. Jalankan Migrasi
+
+Jalankan perintah migrasi sesuai sistem migrasi yang digunakan project.
+
+### 6. Jalankan Backend
+
+```bash
+cargo run
+```
+
+### 7. Jalankan Frontend
+
+Buka terminal baru:
+
+```bash
+npm run dev
+```
+
+Buka alamat aplikasi yang ditampilkan oleh server backend.
+
+## Struktur Folder
+
+Contoh struktur folder frontend:
+
+```text
+resources/
+└── js/
+    ├── components/
+    │   ├── ui/
+    │   └── ToastNotification.tsx
+    │
+    ├── hooks/
+    │   ├── useCan.ts
+    │   └── usePageNavigation.ts
+    │
+    ├── layouts/
+    │   └── AppLayout.tsx
+    │
+    ├── pages/
+    │   ├── Dashboard.tsx
+    │   └── Berita/
+    │       ├── Index.tsx
+    │       ├── Create.tsx
+    │       ├── Edit.tsx
+    │       └── Show.tsx
+    │
+    └── lib/
+        └── utils.ts
+```
+
+Struktur backend mengikuti pembagian module, model, controller, route, dan konfigurasi yang digunakan project.
+
+## CRUD Berita
+
+### Daftar Berita
+
+```text
+GET /berita
+```
+
+Menampilkan daftar berita, statistik, pencarian, dan filter kategori.
+
+### Tambah Berita
+
+```text
+GET  /berita/create
+POST /berita
+```
+
+### Detail Berita
+
+```text
+GET /berita/{id}
+```
+
+### Edit Berita
+
+```text
+GET /berita/{id}/edit
+PUT /berita/{id}
+```
+
+### Hapus Berita
+
+```text
+DELETE /berita/{id}
+```
+
+Pastikan route backend menggunakan endpoint yang sesuai dengan frontend.
+
+## Struktur Data Berita
+
+Contoh field berita yang digunakan frontend:
+
+| Field | Tipe Data | Keterangan |
+|---|---|---|
+| id | Integer | ID berita |
+| judul | String | Judul berita |
+| slug | String | URL berita |
+| kategori | String | Kategori berita |
+| ringkasan | Text | Ringkasan berita |
+| konten | Text | Isi berita |
+| gambar | String / Nullable | URL gambar |
+| penulis | String | Nama penulis |
+| created_at | DateTime | Tanggal dibuat |
+
+## Kategori Berita
+
+Kategori yang tersedia pada form:
+
+- Akademik
+- Kemahasiswaan
+- Penelitian
+- Pengabdian
+- Prestasi
+- Kegiatan Kampus
+- Pengumuman
+- Umum
+
+## Responsive Design
+
+Aplikasi dirancang dengan pendekatan mobile-first.
+
+| Perangkat | Tampilan |
+|---|---|
+| Mobile (320px–639px) | Sidebar hamburger dan daftar berita berbentuk card |
+| Tablet (640px–1023px) | Grid menyesuaikan lebar layar |
+| Desktop (1024px ke atas) | Sidebar permanen dan tabel berita |
+
+## Perintah Development
+
+Menjalankan backend:
+
+```bash
+cargo run
+```
+
+Menjalankan frontend:
+
+```bash
+npm run dev
+```
+
+Build frontend:
+
+```bash
+npm run build
+```
+
+Memeriksa kode Rust:
+
+```bash
+cargo check
+```
+
+Format kode Rust:
+
+```bash
+cargo fmt
+```
+
+## Kontribusi
+
+Kontribusi pengembangan aplikasi dapat dilakukan melalui:
+
+1. Fork repository.
+2. Buat branch fitur baru.
+3. Implementasikan perubahan.
+4. Lakukan pengujian.
+5. Buat Pull Request.
+
+## Lisensi
+
+Project ini dikembangkan untuk kebutuhan pengelolaan informasi dan publikasi berita Universitas Merah Putih.
+
+---
+
+**UMP News Management System**
+
+*Modern · Responsive · Efficient*
